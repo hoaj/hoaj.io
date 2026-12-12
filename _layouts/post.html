@@ -16,15 +16,12 @@
 <meta property="og:description" content="{{ page.description | escape }}">
 <meta property="og:url" content="{{ page.url | absolute_url }}">
 <style>
-  :root { --bg: #fff; --fg: #1f2328; --muted: #59636e; --accent: #0969da; }
-  @media (prefers-color-scheme: dark) { :root { --bg: #0d1117; --fg: #e6edf3; --muted: #9198a1; --accent: #4493f8; } }
-  * { box-sizing: border-box; }
+{% include base.css %}
   body { margin: 0; background: var(--bg); color: var(--fg); font: 18px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif; }
   main { max-width: 680px; margin: 0 auto; padding: 48px 20px 64px; }
   h1 { font-size: 32px; line-height: 1.25; margin: 24px 0 8px; text-wrap: balance; }
   p { margin: 0 0 20px; overflow-wrap: break-word; }
   .muted { color: var(--muted); font-size: 15px; }
-  a { color: var(--accent); }
   nav { display: flex; justify-content: space-between; }
   blockquote { margin: 0 0 20px; padding-left: 16px; border-left: 3px solid var(--accent); color: var(--muted); }
 </style>
@@ -32,18 +29,17 @@
 <body>
 <main>
   <nav>
-    <a class="muted" href="/">← hoaj</a>
+    <a class="muted" href="/{{ page.lang }}/">← hoaj</a>
     {%- for v in versions %}{% if v.lang != page.lang %}
-    <a class="muted" href="{{ v.url }}" lang="{{ v.lang }}" hreflang="{{ v.lang }}">{% if v.lang == "da" %}Dansk{% else %}English{% endif %}</a>
+    <a class="muted" href="{{ v.url }}" lang="{{ v.lang }}" hreflang="{{ v.lang }}" onclick="localStorage.lang = '{{ v.lang }}'">{% if v.lang == "da" %}Dansk{% else %}English{% endif %}</a>
     {%- endif %}{% endfor %}
   </nav>
   <article>
     <h1>{{ page.title | escape }}</h1>
-    <p class="muted"><time datetime="{{ page.date | date: "%Y-%m-%d" }}">{% if page.lang == "da" %}{{ page.date | date: "%-d.%-m.%Y" }}{% else %}{{ page.date | date: "%-d %B %Y" }}{% endif %}</time></p>
+    <p class="muted">{% include date.html date=page.date %}</p>
     {{ content }}
   </article>
 </main>
-<!-- Cloudflare Web Analytics (cookieless) for every *.hoaj.io page -->
-<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "61da34ccbf7548349f350077aaa6c5ab"}'></script>
+{% include analytics.html %}
 </body>
 </html>

@@ -1,106 +1,17 @@
----
----
 <!DOCTYPE html>
 <html lang="en">
-<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>hoaj</title>
+<meta name="description" content="I write about AI and build hobby websites and plugins for AI agents.">
 <link rel="icon" href="data:,">
-<meta name="description" content="Small sites and coding-agent plugins by hoaj.">
-<style>
-  :root { --bg: #fff; --fg: #1f2328; --muted: #59636e; --line: #d1d9e0; --card: #f6f8fa; --accent: #0969da; }
-  @media (prefers-color-scheme: dark) { :root { --bg: #0d1117; --fg: #e6edf3; --muted: #9198a1; --line: #3d444d; --card: #151b23; --accent: #4493f8; } }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
-  main { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
-  h1 { font-size: 28px; margin: 0 0 8px; }
-  h2 { font-size: 18px; margin: 40px 0 12px; }
-  p { margin: 0 0 12px; }
-  .muted { color: var(--muted); }
-  a { color: var(--accent); }
-  .site { display: block; border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin: 12px 0; color: inherit; text-decoration: none; }
-  .site:hover { border-color: var(--accent); }
-  .site h3 { margin: 0 0 4px; font-size: 17px; }
-  .site .url { color: var(--accent); font-size: 14px; }
-  .cmd { display: flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); padding: 8px 8px 8px 12px; margin: 6px 0; }
-  .cmd code { flex: 1; overflow-x: auto; white-space: nowrap; font: 14px ui-monospace, SFMono-Regular, Menlo, monospace; }
-  .cmd button { font: 13px system-ui, sans-serif; padding: 4px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); cursor: pointer; }
-  dt { font-weight: 600; margin-top: 12px; }
-  dd { margin: 0; }
-  footer { margin-top: 48px; font-size: 14px; }
-</style>
-</head>
-<body>
-<main>
-  <h1>hoaj</h1>
-  <p class="muted">Check out my hobby websites and plugins for AI agents.</p>
-
-  <h2>Websites</h2>
-  <a class="site" href="https://kbh.hvornu.dk">
-    <h3>hvornu</h3>
-    <p class="muted">Events and things to do in Copenhagen, on a map, with links to book them.</p>
-    <span class="url">kbh.hvornu.dk</span>
-  </a>
-  <a class="site" href="https://boligher.dk">
-    <h3>boligher</h3>
-    <p class="muted">Rental homes posted in Copenhagen's Facebook groups, gathered on one page you can filter.</p>
-    <span class="url">boligher.dk</span>
-  </a>
-
-  <h2>Blog</h2>
-  {%- comment %} This page is in English: a Danish post is listed only when it has no English version. {% endcomment %}
-  {%- for post in site.posts %}
-  {%- assign versions = site.posts | where: "slug", post.slug %}
-  {%- if post.lang == "da" and versions.size > 1 %}{% continue %}{% endif %}
-  <a class="site" href="{{ post.url }}" lang="{{ post.lang }}">
-    <h3>{{ post.title | escape }}</h3>
-    <p class="muted">{{ post.description | escape }}</p>
-    <span class="url">{{ post.date | date: "%-d %B %Y" }}</span>
-  </a>
-  {%- endfor %}
-
-  <h2>AI agent plugins</h2>
-  <dl>
-    <dt>Claude Code</dt>
-    <dd><div class="cmd"><code>/plugin marketplace add hoaj/agent-marketplace</code><button>Copy</button></div></dd>
-    <dt>Copilot CLI</dt>
-    <dd><div class="cmd"><code>copilot plugin marketplace add hoaj/agent-marketplace</code><button>Copy</button></div></dd>
-    <dt>Codex</dt>
-    <dd><div class="cmd"><code>codex plugin marketplace add hoaj/agent-marketplace</code><button>Copy</button></div></dd>
-  </dl>
-  <p class="muted">Add the marketplace once, then install the plugins you want:</p>
-  <div id="plugins"><p class="muted">Loading…</p></div>
-  <p><a href="https://hoaj.github.io/agent-marketplace/">Install commands for each plugin and agent →</a></p>
-
-  <footer class="muted">
-    By <a href="https://github.com/hoaj">hoaj</a> on GitHub.
-  </footer>
-</main>
+<link rel="alternate" hreflang="da" href="https://hoaj.io/da/">
+<link rel="alternate" hreflang="en" href="https://hoaj.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://hoaj.io/">
+<!-- The language the visitor chose before, else the browser's: Danish or English. -->
 <script>
-  for (const b of document.querySelectorAll(".cmd button")) {
-    b.addEventListener("click", async () => {
-      await navigator.clipboard.writeText(b.previousElementSibling.textContent);
-      b.textContent = "Copied";
-      setTimeout(() => (b.textContent = "Copy"), 1500);
-    });
-  }
-  // The catalog the marketplace page reads, so this list follows it.
-  fetch("https://hoaj.github.io/agent-marketplace/.claude-plugin/marketplace.json")
-    .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-    .then((m) => document.getElementById("plugins").replaceChildren(...m.plugins.map((p) => {
-      const repo = p.source.url.replace(/\.git$/, "");
-      const card = Object.assign(document.createElement("a"), { className: "site", href: repo });
-      card.append(
-        Object.assign(document.createElement("h3"), { textContent: p.name }),
-        Object.assign(document.createElement("p"), { className: "muted", textContent: p.description }),
-        Object.assign(document.createElement("span"), { className: "url", textContent: repo.replace("https://", "") }),
-      );
-      return card;
-    })))
-    .catch(() => document.getElementById("plugins").replaceChildren());
+  const lang = localStorage.lang || (navigator.language.startsWith("da") ? "da" : "en");
+  location.replace(`/${lang}/`);
 </script>
-<!-- Cloudflare Web Analytics (cookieless) for every *.hoaj.io page -->
-<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "61da34ccbf7548349f350077aaa6c5ab"}'></script>
-</body>
+<p><a href="/da/" lang="da">Dansk</a> · <a href="/en/">English</a></p>
 </html>
