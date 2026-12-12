@@ -9,7 +9,7 @@ Yet most of the apps I use every day lack an agent interface. CLIs and MCP serve
 
 So I built a skill that generates a CLI/MCP wrapper for a website. As in good MCP tool design, it starts from use cases: you perform the actions you want the site to do for you, and the skill turns them into commands that AI agents or other systems can use. Every wrapper is checked automatically every day, and a cloud agent can fix the code itself when a site changes.
 
-So far it has led to a number of personal plugins, plus two websites that get their data through the wrappers: [boligher.dk](https://boligher.dk) (rental homes in Copenhagen) and [kbh.hvornu.dk](https://kbh.hvornu.dk) (what's on in the city).
+So far it has led to a number of personal plugins, plus two websites that get their data through the wrappers: [boligher.dk](https://boligher.dk) (rental homes in Copenhagen) and [kbh.hvornu.dk](https://kbh.hvornu.dk) (what's on in Copenhagen).
 
 The skill is here: [github.com/hoaj/site-cli-creator](https://github.com/hoaj/site-cli-creator)
 
