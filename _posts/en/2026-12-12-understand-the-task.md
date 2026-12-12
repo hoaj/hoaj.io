@@ -1,20 +1,30 @@
 ---
 title: Understand the task better and do less of it
-description: When an AI agent can carry out the task, our most important contribution is to understand it and write down what the agent can't guess.
+description: An AI agent can take over the execution. But it can't guess what the task should lead to, or how we work. We need to write that down.
 ---
 
-When an AI agent can carry out the task, our most important contribution is to understand it.
+Management wants to know what customers complain about most. I can ask an AI agent for help in two ways.
 
-We have always solved tasks in five steps: understand the task, explore methods, choose a method, master it, and carry it out. The last two have taken most of the time. That is where we learn the formulas in Excel or the components in Figma.
+I can explain how to solve the task:
 
-With an agent, the fourth step changes. I no longer need to master the method in every detail. I need to be able to describe how to use it, precisely enough for the agent to do it. After that, carrying it out is almost free.
+> Get the latest 200 pieces of customer feedback, group them by theme, and count how many belong to each theme. Write a summary of no more than ten lines.
 
-As a developer, I find that the more care I take before the agent starts, the better the result. I check the result, not the process, and revise my instructions until I'm satisfied.
+Or I can explain what the answer will be used for:
 
-The agent can also work on its own for longer. If the result can be measured, it can check its own direction along the way. Otherwise, another agent can give feedback. But what a good result is still comes from us.
+> Use our customer feedback skill. Management has to decide what the support team should prioritise next quarter. The most important thing is to find the problems that make customers cancel.
 
-That is why we need to write down what the agent can't guess: our knowledge, workflows, goals and rules. Today, much of it exists only in our heads. As long as it stays there, the agent can at best solve the generic version of the task.
+In the first prompt, I spend my effort on the execution. In the second, I spend it on understanding the task. That is where it does the most good when an agent can handle the rest.
 
-If an instruction fits more than one task, it can be saved as a [skill](https://agentskills.io): a folder of instructions, and code if needed, that the agent can look up. Then the prompt can be about what the answer will be used for, instead of how to solve the task.
+It used to be the execution that took the time. If a task had to be solved in Excel, we first had to learn the formulas, then build the sheet and correct it until the numbers added up.
 
-You don't have to start with a blank document. Ask the agent to interview you about how you solve a task today, and let it collect the answers in a skill. And guess what: it uses a skill of its own to do that.
+An agent can now take over that part. But there are two things it can't guess.
+
+The first is what the task should lead to. The agent can suggest a method and check its own work along the way, but we have to tell it what a good result is. As a developer, this is how I experience it: the more care I take before the agent starts, the better the result.
+
+The second is how we work. Our knowledge, workflows and rules often exist only in our heads. As long as they stay there, the agent can at best solve a generic version of the task.
+
+That is why we need to write it down, and that is what a [skill](https://agentskills.io) is good for. It is a folder of instructions, and code if needed, that the agent can look up. Once we have described how we analyse customer feedback, we don't have to explain it again. That is why the second prompt can be about the purpose alone.
+
+You don't have to start with a blank document. Pick a task you often do, and ask the agent to interview you about the steps you go through and what you check along the way. It can then collect your answers in a skill.
+
+Next time, you can spend your time understanding the task and let the agent carry it out.
