@@ -13,10 +13,6 @@ plugins:
     url: https://github.com/hoaj/logbuy-plugin
     da: Find rabatter på Visma LogBuy.
     en: Find deals on Visma LogBuy.
-  - name: yousee
-    url: https://github.com/hoaj/yousee-plugin
-    da: Se dit abonnement, dine regninger og dit forbrug på Mit YouSee.
-    en: Read your Mit YouSee subscription, bills and usage.
   - name: totalkredit
     url: https://github.com/hoaj/totalkredit-plugin
     da: Se Totalkredits aktuelle kurser og renter.
