@@ -29,6 +29,10 @@ plugins:
     url: https://github.com/hoaj/boligher
     da: Find ledige lejeboliger hos danske udlejere.
     en: Find available rental homes from Danish landlords.
+  - name: facebook-groups
+    url: https://github.com/hoaj/facebook-groups-plugin
+    da: Læs de nyeste opslag i offentlige Facebook-grupper uden at logge ind.
+    en: Read the newest posts in public Facebook groups without logging in.
   - name: site-cli-creator
     url: https://github.com/hoaj/site-cli-creator
     da: Lav en hjemmeside om til et plugin, som AI-agenter kan bruge.
