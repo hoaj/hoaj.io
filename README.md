@@ -8,7 +8,7 @@ GitHub Pages serves this repo at `hoaj.io` (see `CNAME`). It is a project site, 
 
 `https://hoaj.io/` sends the visitor to `/da/` or `/en/`: the language they chose last, else the browser's (Danish, or English for every other language). Both are `_layouts/home.html`, with their words in `da/index.html` and `en/index.html`.
 
-The catalog of websites and Agent Plugins is `_data/catalog.yml`, with a line in each language: add a new site or plugin there.
+The catalog of websites and Agent Plugins is `_data/catalog.yml`, with a line in each language: add a new site or plugin there. A plugin that is in the marketplace but not in the file is listed anyway, last, with the marketplace's English description.
 
 ## Blog
 
