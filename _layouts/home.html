@@ -102,6 +102,21 @@
     button.textContent = "{{ page.copied }}";
     setTimeout(() => (button.textContent = "{{ page.copy }}"), 1500);
   });
+  // A marketplace plugin that _data/catalog.yml lacks is listed too, with the marketplace's own description.
+  const section = button.closest("section");
+  fetch("https://raw.githubusercontent.com/hoaj/agent-marketplace/main/.claude-plugin/marketplace.json")
+    .then((r) => r.json())
+    .then(({ plugins }) => {
+      const listed = new Set([...section.querySelectorAll("b")].map((b) => b.textContent));
+      for (const p of plugins.filter((p) => !listed.has(p.name))) {
+        const item = Object.assign(document.createElement("a"), { className: "item", href: p.source.url.replace(/\.git$/, "") });
+        item.append(
+          Object.assign(document.createElement("b"), { textContent: p.name }),
+          Object.assign(document.createElement("span"), { textContent: p.description, lang: "en" }),
+        );
+        section.append(item);
+      }
+    });
 </script>
 {% include analytics.html %}
 </body>
