@@ -2,7 +2,7 @@
 
 The landing page at https://hoaj.io: hoaj's sites, blog and the [agent marketplace](https://github.com/hoaj/agent-marketplace).
 
-GitHub Pages serves this repo at `hoaj.io` (see `CNAME`). It is a project site, not the user site, so other repos' pages stay on `hoaj.github.io`: the marketplace is at https://hoaj.github.io/agent-marketplace/, and `agent-marketplace/index.html` here redirects the old `hoaj.io/agent-marketplace/` to it.
+GitHub Pages serves this repo at `hoaj.io` (see `CNAME`). It is a project site, not the user site, so other repos' pages stay on `hoaj.github.io`. The marketplace has no page of its own: `agent-marketplace/index.html` redirects the old `hoaj.io/agent-marketplace/` to its repo.
 
 ## Front page
 

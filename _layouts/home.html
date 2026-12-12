@@ -36,6 +36,10 @@
   article { display: flex; flex-direction: column; gap: 8px; padding: 24px 0; border-top: 1px solid var(--line); }
   article p { font-size: 17px; line-height: 1.6; }
   article time { font-size: 14px; color: var(--muted); }
+  .add { font-size: 14px; color: var(--muted); }
+  .cmd { display: flex; align-items: center; gap: 12px; margin: 8px 0 16px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; }
+  .cmd code { flex: 1; font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .cmd button { padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; background: none; color: var(--fg); font: inherit; font-size: 13px; cursor: pointer; }
   .item { display: block; padding: 12px 0; border-top: 1px solid var(--line); font-size: 15px; }
   .item b { font-weight: 600; }
   .item span { display: block; font-size: 14px; color: var(--muted); }
@@ -74,12 +78,21 @@
       </section>
       <section>
         <h2>Agent Plugins</h2>
+        <p class="add">{{ page.add }}</p>
+        <div class="cmd"><code>/plugin marketplace add hoaj/agent-marketplace</code><button type="button">{{ page.copy }}</button></div>
 {%- include catalog.html items=site.data.catalog.plugins %}
-        <a class="item" href="https://hoaj.github.io/agent-marketplace/">{{ page.install }}</a>
       </section>
     </aside>
   </div>
 </div>
+<script>
+  const button = document.querySelector(".cmd button");
+  button.addEventListener("click", async () => {
+    await navigator.clipboard.writeText(button.previousElementSibling.textContent);
+    button.textContent = "{{ page.copied }}";
+    setTimeout(() => (button.textContent = "{{ page.copy }}"), 1500);
+  });
+</script>
 {% include analytics.html %}
 </body>
 </html>
