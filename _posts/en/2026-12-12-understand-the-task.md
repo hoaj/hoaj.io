@@ -15,9 +15,9 @@ Or I can explain what the answer will be used for:
 
 In the first prompt, I spend my effort on the execution. In the second, I spend it on understanding the task. That is where it does the most good when an agent can handle the rest.
 
-It used to be the execution that took the time. If a task had to be solved in Excel, we first had to learn the formulas, then build the sheet and correct it until the numbers added up.
+We have always solved tasks in five steps: understand the task (1), explore methods (2), choose a method (3), master the method (4) and carry it out (5). The last two steps have taken most of the time. If a task had to be solved in Excel, we first had to learn the formulas, then build the sheet and correct it until the numbers added up.
 
-An agent can now take over that part. But there are two things it can't guess.
+Now an agent can carry out the task (5), and we no longer need to master the method (4) in every detail. Instead, we need to be able to describe how to use it. But there are two things the agent can't guess.
 
 The first is what the task should lead to. The agent can suggest a method and check its own work along the way, but we have to tell it what a good result is. As a developer, this is how I experience it: the more care I take before the agent starts, the better the result.
 
