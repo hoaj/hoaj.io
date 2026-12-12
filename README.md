@@ -6,7 +6,14 @@ GitHub Pages serves this repo at `hoaj.io` (see `CNAME`). It is a project site, 
 
 ## Blog
 
-Each post is a markdown file, `_posts/<YYYY-MM-DD>-<slug>.md`, with `title` and `description` in its front matter. On `main`, GitHub Pages builds it with Jekyll to `https://hoaj.io/blog/<slug>/` and lists it on the front page. A post dated in the future is not shown. The look is `_layouts/post.html`.
+Each post is a markdown file with `title` and `description` in its front matter, one per language with the same file name:
+
+| File | Address |
+| --- | --- |
+| `_posts/da/<YYYY-MM-DD>-<slug>.md` | `https://hoaj.io/da/blog/<slug>/` |
+| `_posts/en/<YYYY-MM-DD>-<slug>.md` | `https://hoaj.io/en/blog/<slug>/` |
+
+The two versions link to each other; a post in one language only works too. On `main`, GitHub Pages builds them with Jekyll and lists them on the front page, in English when there is an English version. A post dated in the future is not shown. The look is `_layouts/post.html`. `blog/agent-interface/index.html` redirects the first post's old address.
 
 ## Domains
 

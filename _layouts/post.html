@@ -1,11 +1,15 @@
+{%- assign versions = site.posts | where: "slug", page.slug -%}
 <!DOCTYPE html>
-<html lang="da">
+<html lang="{{ page.lang }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ page.title | escape }} – hoaj</title>
 <link rel="icon" href="data:,">
 <link rel="canonical" href="{{ page.url | absolute_url }}">
+{%- for v in versions %}
+<link rel="alternate" hreflang="{{ v.lang }}" href="{{ v.url | absolute_url }}">
+{%- endfor %}
 <meta name="description" content="{{ page.description | escape }}">
 <meta property="og:type" content="article">
 <meta property="og:title" content="{{ page.title | escape }}">
@@ -21,14 +25,20 @@
   p { margin: 0 0 20px; overflow-wrap: break-word; }
   .muted { color: var(--muted); font-size: 15px; }
   a { color: var(--accent); }
+  nav { display: flex; justify-content: space-between; }
 </style>
 </head>
 <body>
 <main>
-  <a class="muted" href="/">← hoaj</a>
+  <nav>
+    <a class="muted" href="/">← hoaj</a>
+    {%- for v in versions %}{% if v.lang != page.lang %}
+    <a class="muted" href="{{ v.url }}" lang="{{ v.lang }}" hreflang="{{ v.lang }}">{% if v.lang == "da" %}Dansk{% else %}English{% endif %}</a>
+    {%- endif %}{% endfor %}
+  </nav>
   <article>
     <h1>{{ page.title | escape }}</h1>
-    <p class="muted"><time datetime="{{ page.date | date: "%Y-%m-%d" }}">{{ page.date | date: "%-d.%-m.%Y" }}</time></p>
+    <p class="muted"><time datetime="{{ page.date | date: "%Y-%m-%d" }}">{% if page.lang == "da" %}{{ page.date | date: "%-d.%-m.%Y" }}{% else %}{{ page.date | date: "%-d %B %Y" }}{% endif %}</time></p>
     {{ content }}
   </article>
 </main>
