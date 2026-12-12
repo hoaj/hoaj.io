@@ -15,9 +15,9 @@ Eller jeg kan forklare, hvad svaret skal bruges til:
 
 I den første prompt bruger jeg kræfterne på udførelsen. I den anden bruger jeg dem på at forstå opgaven. Det er dér, de gør mest gavn, når en agent kan klare resten.
 
-Før var det udførelsen, der tog tiden. Skulle en opgave løses i Excel, måtte vi først lære formlerne og derefter bygge arket op og rette det, indtil tallene stemte.
+Vi har altid løst opgaver i fem trin: forstå opgaven (1), udforsk metoder (2), vælg metode (3), behersk metoden (4) og udfør (5). De to sidste trin har taget det meste af tiden. Skulle en opgave løses i Excel, måtte vi først lære formlerne og derefter bygge arket op og rette det, indtil tallene stemte.
 
-Den del kan en agent nu overtage. Men der er to ting, den ikke kan gætte.
+Nu kan en agent udføre opgaven (5), og vi behøver ikke længere at beherske metoden (4) i alle detaljer. Vi skal i stedet kunne beskrive, hvordan den skal bruges. Men der er to ting, agenten ikke kan gætte.
 
 Den første er, hvad opgaven skal føre til. Agenten kan foreslå en metode og tjekke sit eget arbejde undervejs, men vi må fortælle den, hvad et godt resultat er. Som udvikler oplever jeg det sådan: Jo mere umage jeg gør mig, før agenten går i gang, desto bedre bliver resultatet.
 
