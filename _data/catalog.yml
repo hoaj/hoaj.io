@@ -25,6 +25,10 @@ plugins:
     url: https://github.com/hoaj/cph-activities
     da: Find ting at lave i København.
     en: Find things to do in Copenhagen.
+  - name: boligher
+    url: https://github.com/hoaj/boligher
+    da: Find ledige lejeboliger hos danske udlejere.
+    en: Find available rental homes from Danish landlords.
   - name: site-cli-creator
     url: https://github.com/hoaj/site-cli-creator
     da: Lav en hjemmeside om til et plugin, som AI-agenter kan bruge.
