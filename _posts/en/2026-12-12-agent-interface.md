@@ -17,6 +17,6 @@ The skill works reliably, but you shouldn't have to build an agent interface you
 
 If companies don't offer an agent interface themselves, their users, both customers and employees, will find their own way. That way rarely takes user experience, security, terms, upselling or server load into account.
 
-An agent interface doesn't have to be hard to offer. Once WebMCP is out of its trial phase, companies can reuse their frontend logic with relatively little effort.
+It will soon be much easier to offer an agent interface. Once WebMCP is out of its trial phase, companies can reuse their frontend logic with relatively little effort.
 
 I hope companies prioritise agent interfaces before it's too late. Google Search is already [moving from searching to acting on the user's behalf](https://blog.google/products-and-platforms/products/search/book-travel-ai-mode/).

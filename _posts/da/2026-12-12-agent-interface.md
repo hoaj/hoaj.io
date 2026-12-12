@@ -17,6 +17,6 @@ Skillen virker stabilt, men det burde ikke være nødvendigt selv at bygge et ag
 
 Tilbyder virksomheder ikke selv et agent-interface, finder brugerne, både kunder og medarbejdere, deres egen vej. Den vej tager sjældent hensyn til brugeroplevelse, sikkerhed, vilkår, mersalg eller serverbelastning.
 
-Et agent-interface behøver ikke være svært at tilbyde. Når WebMCP er ude af testfasen, kan virksomheder relativt let genbruge deres frontend-logik.
+Det bliver snart meget lettere at tilbyde et agent-interface. Når WebMCP er ude af testfasen, kan virksomheder relativt let genbruge deres frontend-logik.
 
 Jeg håber, at virksomheder prioriterer agent-interfaces, inden det er for sent. Google Search er allerede [på vej fra at søge til at handle på brugerens vegne](https://blog.google/products-and-platforms/products/search/book-travel-ai-mode/).
