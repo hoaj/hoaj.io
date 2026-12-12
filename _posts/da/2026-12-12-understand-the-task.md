@@ -1,20 +1,30 @@
 ---
 title: Forstå opgaven bedre og udfør mindre
-description: Når en AI-agent kan udføre opgaven, bliver vores vigtigste bidrag at forstå den og skrive ned, hvad agenten ikke kan gætte.
+description: En AI-agent kan overtage udførelsen. Men den kan ikke gætte, hvad opgaven skal føre til, eller hvordan vi arbejder. Det skal vi skrive ned.
 ---
 
-Når en AI-agent kan udføre opgaven, bliver vores vigtigste bidrag at forstå den.
+Ledelsen vil vide, hvad kunderne klager mest over. Jeg kan bede en AI-agent om hjælp på to måder.
 
-Vi har altid løst opgaver i fem trin: forstå opgaven, udforsk metoder, vælg en metode, behersk den, og udfør. De to sidste har taget det meste af tiden. Det er dér, vi lærer formlerne i Excel eller komponenterne i Figma.
+Jeg kan forklare, hvordan opgaven skal løses:
 
-Med en agent ændrer det fjerde trin sig. Jeg behøver ikke længere at beherske metoden i alle detaljer. Jeg skal kunne beskrive, hvordan den skal bruges, præcist nok til at agenten kan gøre det. Derefter er udførelsen næsten gratis.
+> Hent de seneste 200 kundefeedbacks, gruppér dem efter tema, og tæl, hvor mange der hører til hvert tema. Skriv en opsummering på højst ti linjer.
 
-Som udvikler oplever jeg, at jo mere umage jeg gør mig, før agenten går i gang, desto bedre bliver resultatet. Jeg tjekker resultatet, ikke processen, og retter min instruktion, indtil jeg er tilfreds.
+Eller jeg kan forklare, hvad svaret skal bruges til:
 
-Agenten kan også arbejde længere alene. Kan resultatet måles, kan den selv tjekke retningen undervejs. Ellers kan en anden agent give feedback. Men hvad et godt resultat er, kommer stadig fra os.
+> Brug vores kundefeedback-skill. Ledelsen skal beslutte, hvad supportteamet prioriterer i næste kvartal. Det vigtigste er at finde de problemer, der får kunder til at opsige.
 
-Derfor skal vi skrive ned, hvad agenten ikke kan gætte: vores viden, arbejdsgange, mål og regler. Meget af det findes i dag kun i hovedet på os. Så længe det bliver der, kan agenten højst løse den generiske udgave af opgaven.
+I den første prompt bruger jeg kræfterne på udførelsen. I den anden bruger jeg dem på at forstå opgaven. Det er dér, de gør mest gavn, når en agent kan klare resten.
 
-Passer en instruktion til mere end én opgave, kan den gemmes som en [skill](https://agentskills.io): en mappe med instruktioner og eventuelt kode, som agenten kan slå op i. Så kan prompten handle om, hvad svaret skal bruges til, i stedet for hvordan opgaven løses.
+Før var det udførelsen, der tog tiden. Skulle en opgave løses i Excel, måtte vi først lære formlerne og derefter bygge arket op og rette det, indtil tallene stemte.
 
-Det behøver ikke starte med et tomt dokument. Bed agenten udspørge dig om, hvordan du løser en opgave i dag, og lad den samle svarene i en skill. Og gæt engang: Den bruger selv en skill til det.
+Den del kan en agent nu overtage. Men der er to ting, den ikke kan gætte.
+
+Den første er, hvad opgaven skal føre til. Agenten kan foreslå en metode og tjekke sit eget arbejde undervejs, men vi må fortælle den, hvad et godt resultat er. Som udvikler oplever jeg det sådan: Jo mere umage jeg gør mig, før agenten går i gang, desto bedre bliver resultatet.
+
+Den anden er, hvordan vi arbejder. Vores viden, arbejdsgange og regler findes ofte kun i hovedet på os. Så længe de bliver der, kan agenten højst løse en generisk udgave af opgaven.
+
+Derfor skal vi skrive det ned, og det er det, en [skill](https://agentskills.io) er god til. Det er en mappe med instruktioner og eventuelt kode, som agenten kan slå op i. Når vi én gang har beskrevet, hvordan vi analyserer kundefeedback, behøver vi ikke forklare det igen. Det er derfor, den anden prompt kan nøjes med at handle om formålet.
+
+Du behøver ikke starte med et tomt dokument. Vælg en opgave, du ofte løser, og bed agenten udspørge dig om, hvilke trin du går igennem, og hvad du tjekker undervejs. Bagefter kan den samle dine svar i en skill.
+
+Næste gang kan du så bruge tiden på at forstå opgaven og lade agenten udføre den.
