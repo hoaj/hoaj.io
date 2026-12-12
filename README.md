@@ -1,8 +1,12 @@
 # hoaj.io
 
-The landing page at https://hoaj.io: hoaj's sites and the [agent marketplace](https://github.com/hoaj/agent-marketplace).
+The landing page at https://hoaj.io: hoaj's sites, blog and the [agent marketplace](https://github.com/hoaj/agent-marketplace).
 
 GitHub Pages serves this repo at `hoaj.io` (see `CNAME`). It is a project site, not the user site, so other repos' pages stay on `hoaj.github.io`: the marketplace is at https://hoaj.github.io/agent-marketplace/, and `agent-marketplace/index.html` here redirects the old `hoaj.io/agent-marketplace/` to it.
+
+## Blog
+
+Each post is a markdown file, `_posts/<YYYY-MM-DD>-<slug>.md`, with `title` and `description` in its front matter. On `main`, GitHub Pages builds it with Jekyll to `https://hoaj.io/blog/<slug>/` and lists it on the front page. A post dated in the future is not shown. The look is `_layouts/post.html`.
 
 ## Domains
 
