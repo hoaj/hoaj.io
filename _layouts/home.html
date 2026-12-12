@@ -37,6 +37,8 @@
   article p { font-size: 17px; line-height: 1.6; color: var(--muted); }
   article time { font-size: 14px; color: var(--muted); }
   .add { font-size: 14px; color: var(--muted); }
+  .add select { appearance: none; field-sizing: content; padding: 4px 16px 4px 0; border: 0; color: inherit; font: inherit; cursor: pointer; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%239198a1' stroke-width='1.5'%3E%3Cpath d='m1 1 4 4 4-4'/%3E%3C/svg%3E") no-repeat right center; }
+  .add select:hover { color: var(--fg); }
   .cmd { display: flex; align-items: center; gap: 12px; margin: 8px 0 16px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; }
   .cmd code { flex: 1; font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; }
   .cmd button { padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; background: none; color: var(--fg); font: inherit; font-size: 13px; cursor: pointer; }
@@ -78,7 +80,13 @@
       </section>
       <section>
         <h2>Agent Plugins</h2>
-        <p class="add">{{ page.add }}</p>
+        <label class="add">{{ page.add }}
+          <select autocomplete="off">
+            <option value="/plugin marketplace add hoaj/agent-marketplace">Claude Code</option>
+            <option value="copilot plugin marketplace add hoaj/agent-marketplace">Copilot CLI</option>
+            <option value="codex plugin marketplace add hoaj/agent-marketplace">Codex</option>
+          </select>
+        </label>
         <div class="cmd"><code>/plugin marketplace add hoaj/agent-marketplace</code><button type="button">{{ page.copy }}</button></div>
 {%- include catalog.html items=site.data.catalog.plugins %}
       </section>
@@ -87,8 +95,10 @@
 </div>
 <script>
   const button = document.querySelector(".cmd button");
+  const command = document.querySelector(".cmd code");
+  document.querySelector(".add select").addEventListener("change", (e) => (command.textContent = e.target.value));
   button.addEventListener("click", async () => {
-    await navigator.clipboard.writeText(button.previousElementSibling.textContent);
+    await navigator.clipboard.writeText(command.textContent);
     button.textContent = "{{ page.copied }}";
     setTimeout(() => (button.textContent = "{{ page.copy }}"), 1500);
   });
