@@ -1,3 +1,5 @@
+---
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -45,6 +47,15 @@
     <p class="muted">Rental homes posted in Copenhagen's Facebook groups, gathered on one page you can filter.</p>
     <span class="url">boligher.dk</span>
   </a>
+
+  <h2>Blog</h2>
+  {%- for post in site.posts %}
+  <a class="site" href="{{ post.url }}" lang="da">
+    <h3>{{ post.title | escape }}</h3>
+    <p class="muted">{{ post.description | escape }}</p>
+    <span class="url">{{ post.date | date: "%-d.%-m.%Y" }}</span>
+  </a>
+  {%- endfor %}
 
   <h2>AI agent plugins</h2>
   <dl>
