@@ -4,6 +4,12 @@ The landing page at https://hoaj.io: hoaj's sites, blog and the [agent marketpla
 
 GitHub Pages serves this repo at `hoaj.io` (see `CNAME`). It is a project site, not the user site, so other repos' pages stay on `hoaj.github.io`: the marketplace is at https://hoaj.github.io/agent-marketplace/, and `agent-marketplace/index.html` here redirects the old `hoaj.io/agent-marketplace/` to it.
 
+## Front page
+
+`https://hoaj.io/` sends the visitor to `/da/` or `/en/`: the language they chose last, else the browser's (Danish, or English for every other language). Both are `_layouts/home.html`, with their words in `da/index.html` and `en/index.html`.
+
+The catalog of websites and Agent Plugins is `_data/catalog.yml`, with a line in each language: add a new site or plugin there.
+
 ## Blog
 
 Each post is a markdown file with `title` and `description` in its front matter, one per language with the same file name:
@@ -13,7 +19,7 @@ Each post is a markdown file with `title` and `description` in its front matter,
 | `_posts/da/<YYYY-MM-DD>-<slug>.md` | `https://hoaj.io/da/blog/<slug>/` |
 | `_posts/en/<YYYY-MM-DD>-<slug>.md` | `https://hoaj.io/en/blog/<slug>/` |
 
-The two versions link to each other; a post in one language only works too. On `main`, GitHub Pages builds them with Jekyll and lists them on the front page, in English when there is an English version. A post dated in the future is not shown. The look is `_layouts/post.html`. `blog/agent-interface/index.html` redirects the first post's old address.
+The two versions link to each other; a post in one language only works too. On `main`, GitHub Pages builds them with Jekyll and lists them on the front page in the same language (a post in one language is on both). A post dated in the future is not shown. The look is `_layouts/post.html`. `blog/agent-interface/index.html` redirects the first post's old address.
 
 ## Domains
 
@@ -24,9 +30,9 @@ DNS for `hoaj.io` is at One.com (registrar and nameservers).
 | `hoaj.io` | A / AAAA | GitHub Pages |
 | `www.hoaj.io` | CNAME | `hoaj.github.io` |
 | `boligher.hoaj.io` | CNAME + TXT `_railway-verify.boligher` | Railway, project `boligher`, service `web` |
-| `oekonomi.hoaj.io` | CNAME + TXT `_railway-verify.oekonomi` | Railway, project `bankmcp`, service `privatoekonomi` (private: no card in `index.html`) |
+| `oekonomi.hoaj.io` | CNAME + TXT `_railway-verify.oekonomi` | Railway, project `bankmcp`, service `privatoekonomi` (private: not in `_data/catalog.yml`) |
 
-To add a site: `railway domain <name>.hoaj.io --service <service>` prints the CNAME and TXT records; add both in One.com's DNS panel for `hoaj.io`, then add a card to `index.html`.
+To add a site: `railway domain <name>.hoaj.io --service <service>` prints the CNAME and TXT records; add both in One.com's DNS panel for `hoaj.io`, then add it to `_data/catalog.yml`.
 
 ## Analytics
 

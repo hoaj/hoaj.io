@@ -1,0 +1,35 @@
+# The catalog on the front page, in both languages.
+websites:
+  - name: hvornu
+    url: https://kbh.hvornu.dk
+    da: Hvad sker der i København, vist på et kort med links til at booke.
+    en: What's on in Copenhagen, on a map, with links to book.
+  - name: boligher
+    url: https://boligher.dk
+    da: Lejeboliger i København, samlet på én side, du kan filtrere.
+    en: Rental homes in Copenhagen, gathered on one page you can filter.
+plugins:
+  - name: logbuy
+    url: https://github.com/hoaj/logbuy-plugin
+    da: Find rabatter på Visma LogBuy.
+    en: Find deals on Visma LogBuy.
+  - name: yousee
+    url: https://github.com/hoaj/yousee-plugin
+    da: Se dit abonnement, dine regninger og dit forbrug på Mit YouSee.
+    en: Read your Mit YouSee subscription, bills and usage.
+  - name: totalkredit
+    url: https://github.com/hoaj/totalkredit-plugin
+    da: Se Totalkredits aktuelle kurser og renter.
+    en: Read Totalkredit's current bond prices and rates.
+  - name: cph-activities
+    url: https://github.com/hoaj/cph-activities
+    da: Find ting at lave i København.
+    en: Find things to do in Copenhagen.
+  - name: site-cli-creator
+    url: https://github.com/hoaj/site-cli-creator
+    da: Lav en hjemmeside om til et plugin, som AI-agenter kan bruge.
+    en: Turn a website into a plugin that AI agents can use.
+  - name: slides-skill-creator
+    url: https://github.com/hoaj/slides-skill-creator
+    da: Lav skills, der bygger slides i et brands eget design.
+    en: Create skills that build slides in a brand's own design.
