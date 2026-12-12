@@ -49,11 +49,14 @@
   </a>
 
   <h2>Blog</h2>
+  {%- comment %} This page is in English: a Danish post is listed only when it has no English version. {% endcomment %}
   {%- for post in site.posts %}
-  <a class="site" href="{{ post.url }}" lang="da">
+  {%- assign versions = site.posts | where: "slug", post.slug %}
+  {%- if post.lang == "da" and versions.size > 1 %}{% continue %}{% endif %}
+  <a class="site" href="{{ post.url }}" lang="{{ post.lang }}">
     <h3>{{ post.title | escape }}</h3>
     <p class="muted">{{ post.description | escape }}</p>
-    <span class="url">{{ post.date | date: "%-d.%-m.%Y" }}</span>
+    <span class="url">{{ post.date | date: "%-d %B %Y" }}</span>
   </a>
   {%- endfor %}
 

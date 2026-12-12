@@ -1,8 +1,9 @@
-# GitHub Pages builds the repo with Jekyll. Posts are the markdown files in _posts/.
+# GitHub Pages builds the repo with Jekyll. Posts are the markdown files in _posts/da/ and _posts/en/.
 url: https://hoaj.io
 timezone: Europe/Copenhagen
-permalink: /blog/:title/
 exclude: [README.md]
 defaults:
-  - scope: { type: posts }
-    values: { layout: post }
+  - scope: { path: _posts/da, type: posts }
+    values: { layout: post, lang: da, permalink: "/da/blog/:title/" }
+  - scope: { path: _posts/en, type: posts }
+    values: { layout: post, lang: en, permalink: "/en/blog/:title/" }
