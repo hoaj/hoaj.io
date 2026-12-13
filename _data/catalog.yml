@@ -1,7 +1,7 @@
 # The catalog on the front page, in both languages.
 websites:
-  - name: hvornu
-    url: https://kbh.hvornu.dk
+  - name: hvaskerder
+    url: https://kbh.hvaskerder.dk
     da: Hvad sker der i København, vist på et kort med links til at booke.
     en: What's on in Copenhagen, on a map, with links to book.
   - name: boligher
