@@ -42,7 +42,7 @@ layout: null
 <div class="page">
   <header>
     <h1>Visits</h1>
-    <p class="muted">Visits per day to <a href="https://boligher.dk">boligher</a> and <a href="https://kbh.hvaskerder.dk">hvaskerder</a>, from Cloudflare Web Analytics, without visits Cloudflare flags as bots and without Linux (mostly scrapers). A day runs in UTC; yesterday's visits arrive each morning. Back to <a href="/">hoaj.io</a>.</p>
+    <p class="muted">Visits per day over the last 90 days to <a href="https://boligher.dk">boligher</a> and <a href="https://kbh.hvaskerder.dk">hvaskerder</a>, from Cloudflare Web Analytics, without visits Cloudflare flags as bots and without Linux (mostly scrapers). A day runs in UTC; yesterday's visits arrive each morning. Back to <a href="/">hoaj.io</a>.</p>
   </header>
   <div id="apps"></div>
   <p class="note muted" id="note"></p>
@@ -58,7 +58,7 @@ const blue = "#338ced";
 
 const allDays = [...new Set(apps.flatMap(a => Object.keys(data[a])))].sort();
 const firstDay = allDays.find(d => apps.some(a => data[a][d] > 0));
-const days = allDays.filter(d => d >= firstDay);
+const days = allDays.filter(d => d >= firstDay).slice(-90); // the file keeps every day; the page shows 90
 const count = (a, d) => data[a][d] || 0;
 const estimated = d => d < data.estimated_before;
 const label = d => new Date(d + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
