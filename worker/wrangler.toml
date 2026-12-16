@@ -1,0 +1,5 @@
+# The Worker behind the live numbers on hoaj.io/analytics. Deploy from this folder: npx wrangler deploy
+name = "hoaj-analytics"
+main = "index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true

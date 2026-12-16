@@ -42,7 +42,7 @@ layout: null
 <div class="page">
   <header>
     <h1>Visits</h1>
-    <p class="muted">Visits per day over the last 90 days to <a href="https://boligher.dk">boligher</a> and <a href="https://kbh.hvaskerder.dk">hvaskerder</a>, from Cloudflare Web Analytics, without visits Cloudflare flags as bots and without Linux (mostly scrapers). A day runs in UTC; yesterday's visits arrive each morning. Back to <a href="/">hoaj.io</a>.</p>
+    <p class="muted">Visits per day over the last 90 days to <a href="https://boligher.dk">boligher</a> and <a href="https://kbh.hvaskerder.dk">hvaskerder</a>, from Cloudflare Web Analytics, without visits Cloudflare flags as bots and without Linux (mostly scrapers). The numbers are live, at most 5 minutes old; a day runs in UTC. Back to <a href="/">hoaj.io</a>.</p>
   </header>
   <div id="apps"></div>
   <p class="note muted" id="note"></p>
@@ -56,37 +56,48 @@ const data = {{ site.data.analytics | jsonify }};
 const apps = ["boligher", "hvaskerder"];
 const blue = "#338ced";
 
-const allDays = [...new Set(apps.flatMap(a => Object.keys(data[a])))].sort();
-const firstDay = allDays.find(d => apps.some(a => data[a][d] > 0));
-const days = allDays.filter(d => d >= firstDay).slice(-90); // the file keeps every day; the page shows 90
+const LIVE = "https://hoaj-analytics.hoaj.workers.dev"; // worker/: today and the 7 days before it
+let today; // set once the live numbers are in
+let days, step, yTop;
 const count = (a, d) => data[a][d] || 0;
 const estimated = d => d < data.estimated_before;
 const label = d => new Date(d + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
 const sum = (a, n) => days.slice(-n).reduce((s, d) => s + count(a, d), 0);
 
-// One y-scale for both charts, so their bars compare.
-const max = Math.max(1, ...apps.flatMap(a => days.map(d => count(a, d))));
-const magnitude = 10 ** Math.floor(Math.log10(max / 4));
-const step = [1, 2, 5, 10].map(m => m * magnitude).find(s => max / s <= 4);
-const yTop = Math.ceil(max / step) * step;
+function render() {
+  const allDays = [...new Set(apps.flatMap(a => Object.keys(data[a])))].sort();
+  const firstDay = allDays.find(d => apps.some(a => data[a][d] > 0));
+  days = allDays.filter(d => d >= firstDay).slice(-90); // the file keeps every day; the page shows 90
 
-document.getElementById("apps").innerHTML = apps.map(a => `
+  // One y-scale for both charts, so their bars compare.
+  const max = Math.max(1, ...apps.flatMap(a => days.map(d => count(a, d))));
+  const magnitude = 10 ** Math.floor(Math.log10(max / 4));
+  step = [1, 2, 5, 10].map(m => m * magnitude).find(s => max / s <= 4);
+  yTop = Math.ceil(max / step) * step;
+
+  const last = days.at(-1);
+  document.getElementById("apps").innerHTML = apps.map(a => `
   <section>
     <h2>${a}</h2>
     <div class="tiles">
-      <div><b>${count(a, days.at(-1)).toLocaleString("en-GB")}</b><span>Yesterday, ${label(days.at(-1))}</span></div>
+      <div><b>${count(a, last).toLocaleString("en-GB")}</b><span>${last === today ? "Today so far" : "Yesterday"}, ${label(last)}</span></div>
       <div><b>${sum(a, 7).toLocaleString("en-GB")}</b><span>Last 7 days</span></div>
       <div><b>${sum(a, 30).toLocaleString("en-GB")}</b><span>Last 30 days</span></div>
     </div>
     <div class="chart" data-app="${a}"><svg></svg><div class="tip"></div></div>
   </section>`).join("");
 
-document.getElementById("note").textContent =
-  `Dimmer bars, before ${label(data.estimated_before)}, are Cloudflare's estimates from a 1-in-10 sample: Cloudflare keeps a day exact for about a week, and this page has kept them since.`;
+  document.getElementById("note").textContent =
+    `Dimmer bars, before ${label(data.estimated_before)}, are Cloudflare's estimates from a 1-in-10 sample: Cloudflare keeps a day exact for about a week, and this page has kept them since.`;
 
-document.getElementById("table").innerHTML =
-  `<tr><th>Day</th>${apps.map(a => `<th>${a}</th>`).join("")}</tr>` +
-  days.slice().reverse().map(d => `<tr><td>${label(d)}${estimated(d) ? " (estimate)" : ""}</td>${apps.map(a => `<td>${count(a, d)}</td>`).join("")}</tr>`).join("");
+  document.getElementById("table").innerHTML =
+    `<tr><th>Day</th>${apps.map(a => `<th>${a}</th>`).join("")}</tr>` +
+    days.slice().reverse().map(d => `<tr><td>${label(d)}${note(d)}</td>${apps.map(a => `<td>${count(a, d)}</td>`).join("")}</tr>`).join("");
+
+  drawAll();
+}
+
+const note = d => (estimated(d) ? " (estimate)" : d === today ? " (so far)" : "");
 
 function draw(chart) {
   const a = chart.dataset.app;
@@ -117,7 +128,7 @@ function draw(chart) {
     const i = Math.floor((px - left) / slot);
     if (i < 0 || i >= days.length) return svg.onpointerleave();
     const d = days[i];
-    tip.innerHTML = `${label(d)}: <b>${count(a, d)}</b> visits${estimated(d) ? " (estimate)" : ""}`;
+    tip.innerHTML = `${label(d)}: <b>${count(a, d)}</b> visits${note(d)}`;
     tip.style.display = "block";
     tip.style.left = Math.min(Math.max(0, left + i * slot + slot / 2 - tip.offsetWidth / 2), W - tip.offsetWidth) + "px";
     svg.querySelectorAll("path").forEach(p => p.setAttribute("fill", p.dataset.i == i ? "#84b9f3" : blue));
@@ -129,8 +140,16 @@ function draw(chart) {
 }
 
 const drawAll = () => document.querySelectorAll(".chart").forEach(draw);
-drawAll();
+render();
 addEventListener("resize", drawAll);
+fetch(LIVE)
+  .then(r => (r.ok ? r.json() : Promise.reject(r.status)))
+  .then(live => {
+    today = live.today;
+    for (const a of apps) Object.assign(data[a], live[a]);
+    render();
+  })
+  .catch(() => {}); // the saved numbers stay
 </script>
 </body>
 </html>
