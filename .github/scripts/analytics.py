@@ -20,7 +20,6 @@ HOAJ_IO = "545e17a01204496691198bafbe21007e"  # site hoaj.io counts every *.hoaj
 APPS = {
     "boligher": [
         {"siteTag": "190c7b0f8b5648e2b29f402e7e6cb78e"},  # boligher.dk
-        {"siteTag": HOAJ_IO, "requestHost": "boligher.hoaj.io"},
     ],
     "hvaskerder": [
         {"siteTag": "0c5b24de4351471998780230bc8610a2"},  # kbh.hvaskerder.dk, since 2026-12-13
