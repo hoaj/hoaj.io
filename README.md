@@ -43,3 +43,9 @@ Cloudflare Web Analytics, site `hoaj.io` (token `61da34ccbf7548349f350077aaa6c5a
 ```
 
 A site with a Content-Security-Policy must allow `https://static.cloudflareinsights.com` in `script-src` and `https://cloudflareinsights.com` in `connect-src`.
+
+### Visits page
+
+`https://hoaj.io/analytics/` shows each day's visits to boligher and hvaskerder, without visits Cloudflare flags as bots and without Linux (on boligher.dk mostly scrapers Cloudflare does not flag). It is not linked from the front page and asks search engines not to index it.
+
+The workflow `.github/workflows/analytics.yml` runs `.github/scripts/analytics.py` each morning (and on demand from the Actions tab): it asks Cloudflare's GraphQL API for yesterday's visits and commits them to `_data/analytics.json`, which the page reads when GitHub Pages builds it. It needs the repo secret `CLOUDFLARE_ANALYTICS_TOKEN`, the account API token `claude-code analytics read` (Account Analytics Read only). Cloudflare keeps a day exact for only about a week, then a 1-in-10 sample, so the file is the exact record: the script never asks again for a day older than a week that the file already has. The Cloudflare sites that make up each app are listed at the top of the script.
