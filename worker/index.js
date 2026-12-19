@@ -1,6 +1,7 @@
 // Live visits for hoaj.io/analytics: today and the 7 days before it (UTC days) for each app,
 // from Cloudflare Web Analytics, without visits Cloudflare flags as bots and without Linux.
-// Cloudflare still has these days exact. The apps' sites are the same as in
+// Cloudflare still has these days exact, but answers a range of days from a sample, so each day
+// is asked for on its own (all in one request). The apps' sites are the same as in
 // .github/scripts/analytics.py: change both together.
 
 const ACCOUNT = "951153eafd24861bdaa92f255f7d26e0";
@@ -20,20 +21,21 @@ const DAYS = 8;
 const FRESH_MS = 5 * 60_000; // Cloudflare is asked at most every 5 minutes per Worker instance
 
 const names = Object.keys(APPS);
-const QUERY = `query($account: String!, ${names.map(a => `$${a}: AccountRumPageloadEventsAdaptiveGroupsFilter_InputObject!`).join(", ")}) {
+const keys = names.flatMap(a => Array.from({ length: DAYS }, (_, i) => a + i)); // boligher0 is the first day
+const QUERY = `query($account: String!, ${keys.map(k => `$${k}: AccountRumPageloadEventsAdaptiveGroupsFilter_InputObject!`).join(", ")}) {
   viewer { accounts(filter: {accountTag: $account}) {
-    ${names.map(a => `${a}: rumPageloadEventsAdaptiveGroups(limit: 100, filter: $${a}) { sum { visits } dimensions { date } }`).join("\n    ")}
+    ${keys.map(k => `${k}: rumPageloadEventsAdaptiveGroups(limit: 1, filter: $${k}) { sum { visits } }`).join("\n    ")}
   } }
 }`;
 
 let cached; // { at, body }
 
 async function visits(token) {
-  const today = new Date().toISOString().slice(0, 10);
-  const first = new Date(Date.now() - (DAYS - 1) * 86_400_000).toISOString().slice(0, 10);
+  const now = Date.now();
+  const days = Array.from({ length: DAYS }, (_, i) => new Date(now - (DAYS - 1 - i) * 86_400_000).toISOString().slice(0, 10));
   const variables = { account: ACCOUNT };
   for (const [a, sources] of Object.entries(APPS)) {
-    variables[a] = { date_geq: first, date_leq: today, bot: 0, userAgentOs_neq: "Linux", OR: sources };
+    days.forEach((d, i) => (variables[a + i] = { date_geq: d, date_leq: d, bot: 0, userAgentOs_neq: "Linux", OR: sources }));
   }
   const response = await fetch("https://api.cloudflare.com/client/v4/graphql", {
     method: "POST",
@@ -43,12 +45,8 @@ async function visits(token) {
   const answer = await response.json();
   if (answer.errors?.length) throw new Error(JSON.stringify(answer.errors));
   const groups = answer.data.viewer.accounts[0];
-  const body = { today };
-  for (const a of names) {
-    body[a] = {};
-    for (let t = Date.parse(first); t <= Date.parse(today); t += 86_400_000) body[a][new Date(t).toISOString().slice(0, 10)] = 0;
-    for (const g of groups[a]) body[a][g.dimensions.date] = g.sum.visits;
-  }
+  const body = { today: days.at(-1) };
+  for (const a of names) body[a] = Object.fromEntries(days.map((d, i) => [d, groups[a + i][0]?.sum.visits ?? 0]));
   return JSON.stringify(body);
 }
 
