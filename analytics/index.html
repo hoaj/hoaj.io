@@ -68,6 +68,7 @@ const label = d => new Date(d + "T00:00:00Z").toLocaleDateString("en-GB", { day:
 const full = () => days.filter(d => d !== today); // whole days: today is not over yet
 const sum = (a, n) => full().slice(-n).reduce((s, d) => s + count(a, d), 0);
 const start = a => Object.keys(data[a]).sort().find(d => data[a][d] > 0);
+const uncounted = (a, d) => d < start(a); // Web Analytics was not on for the app yet
 // The mean of the 7 whole days ending with days[i], once the app has 7 days of data.
 const average = (a, i) =>
   i < 6 || days[i] === today || days[i - 6] < start(a) ? null : days.slice(i - 6, i + 1).reduce((s, d) => s + count(a, d), 0) / 7;
@@ -98,11 +99,11 @@ function render() {
   </section>`).join("");
 
   document.getElementById("note").textContent =
-    `The orange line is the average of the last 7 whole days. Dimmer bars, before ${label(data.estimated_before)}, are Cloudflare's estimates from a 1-in-10 sample: Cloudflare keeps a day exact for about a week, and this page has kept them since.`;
+    `The orange line is the average of the last 7 whole days. Dimmer bars, before ${label(data.estimated_before)}, are Cloudflare's estimates from a 1-in-10 sample, so a quiet day can show as 0: Cloudflare keeps a day exact for about a week, and this page has kept them since.`;
 
   document.getElementById("table").innerHTML =
     `<tr><th>Day</th>${apps.map(a => `<th>${a}</th>`).join("")}</tr>` +
-    days.slice().reverse().map(d => `<tr><td>${label(d)}${note(d)}</td>${apps.map(a => `<td>${count(a, d)}</td>`).join("")}</tr>`).join("");
+    days.slice().reverse().map(d => `<tr><td>${label(d)}${note(d)}</td>${apps.map(a => `<td>${uncounted(a, d) ? "not counted" : count(a, d)}</td>`).join("")}</tr>`).join("");
 
   drawAll();
 }
@@ -121,6 +122,11 @@ function draw(chart) {
   for (let v = 0; v <= yTop; v += step) {
     out += `<line x1="${left}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="#3d444d" stroke-width="1" opacity="${v ? 0.5 : 1}"/>`;
     out += `<text x="${left - 8}" y="${y(v) + 4}" text-anchor="end">${v.toLocaleString("en-GB")}</text>`;
+  }
+  const gap = days.filter(d => uncounted(a, d)).length * slot;
+  if (gap) {
+    out += `<rect x="${left}" y="8" width="${gap}" height="${plot}" fill="#9198a1" opacity="0.08"/>`;
+    out += `<text x="${left + gap / 2}" y="${8 + plot / 2 + 4}" text-anchor="middle">Not counted before ${label(start(a))}</text>`;
   }
   days.forEach((d, i) => {
     const x = left + i * slot + (slot - barW) / 2;
@@ -142,7 +148,7 @@ function draw(chart) {
     if (i < 0 || i >= days.length) return svg.onpointerleave();
     const d = days[i];
     const avg = average(a, i);
-    tip.innerHTML = `${label(d)}: <b>${count(a, d)}</b> visits${note(d)}${avg === null ? "" : ` · 7-day avg <b>${Math.round(avg)}</b>`}`;
+    tip.innerHTML = uncounted(a, d) ? `${label(d)}: not counted` : `${label(d)}: <b>${count(a, d)}</b> visits${note(d)}${avg === null ? "" : ` · 7-day avg <b>${Math.round(avg)}</b>`}`;
     tip.style.display = "block";
     tip.style.left = Math.min(Math.max(0, left + i * slot + slot / 2 - tip.offsetWidth / 2), W - tip.offsetWidth) + "px";
     svg.querySelectorAll(".bar").forEach(p => p.setAttribute("fill", p.dataset.i == i ? "#84b9f3" : blue));
