@@ -61,7 +61,7 @@ const orange = "#e76624";
 
 const LIVE = "https://hoaj-analytics.hoaj.workers.dev"; // worker/: today and the 7 days before it
 let today; // set once the live numbers are in
-let days, step, yTop;
+let days;
 const count = (a, d) => data[a][d] || 0;
 const estimated = d => d < data.estimated_before;
 const label = d => new Date(d + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
@@ -77,12 +77,6 @@ function render() {
   const allDays = [...new Set(apps.flatMap(a => Object.keys(data[a])))].sort();
   const firstDay = allDays.find(d => apps.some(a => data[a][d] > 0));
   days = allDays.filter(d => d >= firstDay).slice(-90); // the file keeps every day; the page shows 90
-
-  // One y-scale for both charts, so their bars compare.
-  const max = Math.max(1, ...apps.flatMap(a => days.map(d => count(a, d))));
-  const magnitude = 10 ** Math.floor(Math.log10(max / 4));
-  step = [1, 2, 5, 10].map(m => m * magnitude).find(s => max / s <= 4);
-  yTop = Math.ceil(max / step) * step;
 
   const yesterday = full().at(-1);
   document.getElementById("apps").innerHTML = apps.map(a => `
@@ -117,6 +111,11 @@ function draw(chart) {
   const W = chart.clientWidth, H = 200, left = 40, bottom = 24, plot = H - bottom - 8;
   const slot = (W - left) / days.length;
   const barW = Math.max(1, Math.min(24, slot - 2));
+  // Each chart has its own y-scale; at least 4, so the steps are whole visits.
+  const max = Math.max(4, ...days.map(d => count(a, d)));
+  const magnitude = 10 ** Math.floor(Math.log10(max / 4));
+  const step = [1, 2, 5, 10].map(m => m * magnitude).find(s => max / s <= 4);
+  const yTop = Math.ceil(max / step) * step;
   const y = v => 8 + plot - (v / yTop) * plot;
   let out = "";
   for (let v = 0; v <= yTop; v += step) {
