@@ -31,6 +31,9 @@ SITES = {
     "svendborg": [
         {"siteTag": HVASKERDER, "requestHost": "svendborg.hvaskerder.dk"},  # since 2026-12-26
     ],
+    "aarhus": [
+        {"siteTag": HVASKERDER, "requestHost": "aarhus.hvaskerder.dk"},  # since 2026-12-27
+    ],
 }
 DAYS = 90  # Cloudflare answers at most 93 days back
 EXACT = 7  # the last days, asked for one at a time while Cloudflare still has them exact

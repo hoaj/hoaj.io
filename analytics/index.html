@@ -48,7 +48,7 @@ layout: null
 <div class="page">
   <header>
     <h1>Visits</h1>
-    <p class="muted">Visits per day over the last 90 days to <a href="https://boligher.dk">boligher</a> and hvaskerder (<a href="https://kbh.hvaskerder.dk">kbh</a> and <a href="https://svendborg.hvaskerder.dk">svendborg</a>), from Cloudflare Web Analytics, without visits Cloudflare flags as bots and without Linux (mostly scrapers). The numbers are live, at most 5 minutes old; a day runs in UTC. Back to <a href="/">hoaj.io</a>.</p>
+    <p class="muted">Visits per day over the last 90 days to <a href="https://boligher.dk">boligher</a> and hvaskerder (<a href="https://kbh.hvaskerder.dk">kbh</a>, <a href="https://svendborg.hvaskerder.dk">svendborg</a> and <a href="https://aarhus.hvaskerder.dk">aarhus</a>), from Cloudflare Web Analytics, without visits Cloudflare flags as bots and without Linux (mostly scrapers). The numbers are live, at most 5 minutes old; a day runs in UTC. Back to <a href="/">hoaj.io</a>.</p>
   </header>
   <div id="apps"></div>
   <p class="note muted" id="note"></p>
@@ -59,9 +59,9 @@ layout: null
 </div>
 <script>
 const data = {{ site.data.analytics | jsonify }};
-const apps = { boligher: ["boligher"], hvaskerder: ["kbh", "svendborg"] }; // each app's sites, a series each
+const apps = { boligher: ["boligher"], hvaskerder: ["kbh", "svendborg", "aarhus"] }; // each app's sites, a series each
 const sites = Object.values(apps).flat();
-const colors = { boligher: "#338ced", kbh: "#338ced", svendborg: "#199e70" };
+const colors = { boligher: "#338ced", kbh: "#338ced", svendborg: "#199e70", aarhus: "#d6b23c" };
 const orange = "#e76624";
 const only = {}; // app -> the one site its chart shows; none: all of them
 
