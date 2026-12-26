@@ -17,8 +17,8 @@ plugins:
     url: https://github.com/hoaj/totalkredit-plugin
     da: Se Totalkredits aktuelle kurser og renter.
     en: Read Totalkredit's current bond prices and rates.
-  - name: cph-activities
-    url: https://github.com/hoaj/cph-activities
+  - name: hvaskerder
+    url: https://github.com/hoaj/hvaskerder
     da: Find ting at lave i København.
     en: Find things to do in Copenhagen.
   - name: boligher
