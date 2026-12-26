@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes _data/analytics.json: each app's visits per day from Cloudflare Web Analytics.
+"""Writes _data/analytics.json: each site's visits per day from Cloudflare Web Analytics.
 
 A visit counts when Cloudflare does not flag it as a bot and it does not come from Linux
 (on boligher.dk most Linux visits are scrapers Cloudflare does not flag).
@@ -17,15 +17,19 @@ from datetime import date, timedelta
 
 ACCOUNT = "951153eafd24861bdaa92f255f7d26e0"
 HOAJ_IO = "545e17a01204496691198bafbe21007e"  # site hoaj.io counts every *.hoaj.io host
-APPS = {
+HVASKERDER = "0c5b24de4351471998780230bc8610a2"  # site hvaskerder.dk counts every city's host
+SITES = {
     "boligher": [
         {"siteTag": "190c7b0f8b5648e2b29f402e7e6cb78e"},  # boligher.dk
     ],
-    "hvaskerder": [
-        {"siteTag": "0c5b24de4351471998780230bc8610a2"},  # kbh.hvaskerder.dk, since 2026-12-13
+    "kbh": [
+        {"siteTag": HVASKERDER, "requestHost": "kbh.hvaskerder.dk"},  # since 2026-12-13
         {"siteTag": "20a2f1a5008f4c36a528e6853614e2e3"},  # kbh.hvornu.dk, before that
         {"siteTag": "a4cef9ff18304585a158c55384fc897a"},  # cphtoday.dk, before that
         {"siteTag": HOAJ_IO, "requestHost": "cph-events.hoaj.io"},
+    ],
+    "svendborg": [
+        {"siteTag": HVASKERDER, "requestHost": "svendborg.hvaskerder.dk"},  # since 2026-12-26
     ],
 }
 DAYS = 90  # Cloudflare answers at most 93 days back
@@ -71,8 +75,8 @@ def main():
     yesterday = date.today() - timedelta(days=1)  # only whole days (UTC)
     first_exact = yesterday - timedelta(days=EXACT - 1)
     data.setdefault("estimated_before", first_exact.isoformat())
-    for app, sources in APPS.items():
-        days = data.setdefault(app, {})
+    for site, sources in SITES.items():
+        days = data.setdefault(site, {})
         start = yesterday - timedelta(days=DAYS - 1)
         while start < first_exact:
             end = min(start + timedelta(days=WEEK - 1), first_exact - timedelta(days=1))
@@ -84,7 +88,7 @@ def main():
             start = end + timedelta(days=1)
         for d in dates(first_exact, yesterday):
             days[d] = visits(sources, d, d).get(d, 0)
-        data[app] = dict(sorted(days.items()))
+        data[site] = dict(sorted(days.items()))
     with open(FILE, "w") as f:
         json.dump(data, f, indent=1)
         f.write("\n")
