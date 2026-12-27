@@ -18,6 +18,7 @@ const SITES = {
     { siteTag: HOAJ_IO, requestHost: "cph-events.hoaj.io" },
   ],
   svendborg: [{ siteTag: HVASKERDER, requestHost: "svendborg.hvaskerder.dk" }],
+  aarhus: [{ siteTag: HVASKERDER, requestHost: "aarhus.hvaskerder.dk" }],
 };
 const DAYS = 8;
 const FRESH_MS = 5 * 60_000; // Cloudflare is asked at most every 5 minutes per Worker instance
