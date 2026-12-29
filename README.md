@@ -10,6 +10,10 @@ GitHub Pages serves this repo at `hoaj.io` (see `CNAME`). It is a project site, 
 
 The catalog of websites and Agent Plugins is `_data/catalog.yml`, with a line in each language: add a new site or plugin there. A plugin that is in the marketplace but not in the file is listed anyway, last, with the marketplace's English description.
 
+## Apify Actors
+
+`https://hoaj.io/apify/` (English only: Apify's users are worldwide) lists hoaj's Apify Actors, each with its price, its Store page, its open-source CLI and that CLI's issues; the front page lists them too, under "Apify Actors". Both read `actors` in `_data/catalog.yml`: a new Actor, or a new price, is an entry there (the publish-actor and maintain-actor skills of https://github.com/hoaj/apify-actors say when). The Apify profile's website points to the page.
+
 ## Blog
 
 Each post is a markdown file with `title` and `description` in its front matter, one per language with the same file name:
