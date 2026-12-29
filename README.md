@@ -14,6 +14,8 @@ The catalog of websites and Agent Plugins is `_data/catalog.yml`, with a line in
 
 `https://hoaj.io/apify/` (English only: Apify's users are worldwide) lists hoaj's Apify Actors, each with its price, its Store page, its open-source CLI and that CLI's issues; the front page lists them too, under "Apify Actors". Both read `actors` in `_data/catalog.yml`: a new Actor, or a new price, is an entry there (the publish-actor and maintain-actor skills of https://github.com/hoaj/apify-actors say when). The Apify profile's website points to the page.
 
+Apify shows an Actor's id as `hoaj.io/<name>`, which reads like an address on this site: `404.html` sends `hoaj.io/<name>` to the Store page of the Actor in `actors` whose `url` ends in `/hoaj.io/<name>`, so a new Actor needs nothing more.
+
 ## Blog
 
 Each post is a markdown file with `title` and `description` in its front matter, one per language with the same file name:
