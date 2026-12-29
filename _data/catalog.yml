@@ -37,3 +37,23 @@ plugins:
     url: https://github.com/hoaj/slides-skill-creator
     da: Lav skills, der bygger slides i et brands eget design.
     en: Create skills that build slides in a brand's own design.
+# Apify Actors: the front page and https://hoaj.io/apify/ list these. `code` is the open-source CLI the Actor runs.
+actors:
+  - name: Luma Events Scraper
+    url: https://apify.com/hoaj.io/luma-events-scraper
+    code: https://github.com/hoaj/luma-plugin
+    price: $1.00 per 1,000 events
+    da: Begivenheder fra Luma efter by, kategori, søgeord eller arrangør, med billetter og værter.
+    en: Luma events by city, category, keyword or host calendar, with tickets, hosts and registration questions.
+  - name: Eventbrite Scraper
+    url: https://apify.com/hoaj.io/eventbrite-events-scraper
+    code: https://github.com/hoaj/eventbrite-plugin
+    price: $1.00 per 1,000 events
+    da: Begivenheder fra Eventbrite efter by, søgeord eller arrangør, med sted og billetpriser.
+    en: Eventbrite events by city, keyword or organiser, with venue and ticket prices.
+  - name: Facebook Group Scraper
+    url: https://apify.com/hoaj.io/facebook-group-posts-scraper
+    code: https://github.com/hoaj/facebook-groups-plugin
+    price: $1.20 per 1,000 posts + $0.008 per group
+    da: De nyeste opslag i offentlige Facebook-grupper, uden login eller cookies.
+    en: The newest posts of public Facebook groups, without login or cookies.

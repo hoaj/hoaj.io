@@ -1,0 +1,65 @@
+---
+layout: null
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apify Actors · hoaj</title>
+<link rel="icon" href="data:,">
+<link rel="canonical" href="https://hoaj.io/apify/">
+<meta name="description" content="Apify Actors for event and community data, each built on an open-source CLI and tested every day.">
+<meta property="og:title" content="Apify Actors · hoaj">
+<meta property="og:description" content="Apify Actors for event and community data, each built on an open-source CLI and tested every day.">
+<meta property="og:url" content="https://hoaj.io/apify/">
+<style>
+{% include base.css %}
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .page { max-width: 760px; margin: 0 auto; padding: 48px 24px 72px; }
+  header { margin-bottom: 40px; }
+  h1 { font-size: 28px; line-height: 1.3; margin: 0 0 8px; }
+  h1 a { color: var(--muted); }
+  h2 { font-size: 20px; margin: 0 0 4px; }
+  p { margin: 0; }
+  a { text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .muted { color: var(--muted); }
+  article, section { padding: 24px 0; border-top: 1px solid var(--line); }
+  article p { margin-top: 4px; color: var(--muted); }
+  .links { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 12px; font-size: 15px; }
+  .links a { text-decoration: underline; text-underline-offset: 3px; }
+  ul { margin: 12px 0 0; padding-left: 20px; color: var(--muted); }
+  li + li { margin-top: 8px; }
+  li b { color: var(--fg); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <h1><a href="/">hoaj</a> / Apify Actors</h1>
+    <p class="muted">Event and community data on <a href="https://apify.com/hoaj.io">Apify</a>. Each Actor runs an open-source command-line tool, so the same scraper also runs on your own machine or from an AI agent.</p>
+  </header>
+  <main>
+{%- for actor in site.data.catalog.actors %}
+    <article>
+      <h2><a href="{{ actor.url }}">{{ actor.name }}</a></h2>
+      <p>{{ actor.en | escape }}</p>
+      <p>{{ actor.price | escape }}, no monthly rent.</p>
+      <div class="links"><a href="{{ actor.url }}">Run it on Apify</a><a href="{{ actor.code }}">Source code</a><a href="{{ actor.code }}/issues">Problems and requests</a></div>
+    </article>
+{%- endfor %}
+    <section>
+      <h2>How they are kept working</h2>
+      <ul>
+        <li><b>Open source.</b> The code that reads each site is public on GitHub, and you can run it without Apify.</li>
+        <li><b>Tested every day.</b> Each Actor runs a test on Apify every morning. When a run fails or a site changes, the problem becomes a GitHub issue that gets fixed.</li>
+        <li><b>Pay per result.</b> You pay for what you get: a read that fails costs nothing, and an event found twice in one run is charged once.</li>
+        <li><b>Built for agents.</b> Each tool is also a plugin for Claude Code and other coding agents: its repo says how to install it.</li>
+      </ul>
+    </section>
+  </main>
+</div>
+{% include analytics.html %}
+</body>
+</html>
