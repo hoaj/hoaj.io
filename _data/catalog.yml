@@ -45,6 +45,12 @@ actors:
     price: $1.00 per 1,000 events
     da: Begivenheder fra Luma efter by, kategori, søgeord eller arrangør, med billetter og værter.
     en: Luma events by city, category, keyword or host calendar, with tickets, hosts and registration questions.
+  - name: Meetup Scraper
+    url: https://apify.com/hoaj.io/meetup-events-scraper
+    code: https://github.com/hoaj/meetup-plugin
+    price: $1.00 per 1,000 events or groups
+    da: Begivenheder og grupper fra Meetup efter by, søgeord eller kategori, med tilmeldte, værter og gruppens medlemmer.
+    en: Meetup events and groups by city, keyword or category, with RSVPs, hosts and each group's members, rating and organizer.
   - name: Eventbrite Scraper
     url: https://apify.com/hoaj.io/eventbrite-events-scraper
     code: https://github.com/hoaj/eventbrite-plugin
