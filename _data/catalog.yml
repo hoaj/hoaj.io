@@ -63,3 +63,9 @@ actors:
     price: $1.20 per 1,000 posts + $0.008 per group
     da: De nyeste opslag i offentlige Facebook-grupper, uden login eller cookies.
     en: The newest posts of public Facebook groups, without login or cookies.
+  - name: BBB Scraper
+    url: https://apify.com/hoaj.io/bbb-business-scraper
+    code: https://github.com/hoaj/bbb-plugin
+    price: $2.00 per 1,000 businesses
+    da: Virksomheder fra Better Business Bureau i USA og Canada efter søgeord og by, postnummer eller stat, med BBB-vurdering, akkreditering, telefon og adresse.
+    en: Better Business Bureau businesses in the US and Canada by keyword and city, ZIP or state, with BBB rating, accreditation, phones and address.
